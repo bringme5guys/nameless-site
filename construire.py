@@ -102,7 +102,7 @@ accueil=f'''<main id="contenu">
   <h1 class="geant"><span>Claude lit le dossier.</span> <span>Pas le nom de {N('Claire Aubert','Personne 1','n--lever')}.</span></h1>
   <div class="ouverture__bas">
     <p class="lead">Contrat, projet de rachat, compte rendu médical : Nameless masque les noms, et les montants si vous le voulez, avant l’envoi. Les vrais noms reviennent dans la réponse.</p>
-    <div class="actions"><a class="btn btn--accent btn--xl" href="/installer/">Installer Nameless</a><a class="btn btn--ghost btn--xl" href="#essai">Essayer sur un exemple</a></div>
+    <div class="actions"><a class="btn btn--accent btn--xl" href="/installer/">Demander Nameless</a><a class="btn btn--ghost btn--xl" href="#essai">Essayer sur un exemple</a></div>
   </div>
   {face}
 </div></section>
@@ -166,8 +166,8 @@ accueil=f'''<main id="contenu">
 <section id="contact" class="fin"><div class="wrap">
   <h2 class="geant geant--fin">Voyez-le travailler sur un document.</h2>
   <div class="ouverture__bas">
-    <p class="lead">Nameless est un prototype : installez-le et commencez par un document sans enjeu. Pour une démonstration, écrivez-nous votre métier et le type de documents que vous relisez. N’envoyez aucun vrai document.</p>
-    <div class="actions"><a class="btn btn--accent btn--xl" href="/installer/">Installer Nameless</a><a class="btn btn--ghost btn--xl" href="{DEMO}">Demander une démonstration</a></div>
+    <p class="lead">Nameless est un prototype, fourni sur demande. Commencez par un document sans enjeu. Pour une démonstration, écrivez-nous votre métier et le type de documents que vous relisez. N’envoyez aucun vrai document.</p>
+    <div class="actions"><a class="btn btn--accent btn--xl" href="/installer/">Demander Nameless</a><a class="btn btn--ghost btn--xl" href="{DEMO}">Demander une démonstration</a></div>
   </div>
 </div></section>
 </main>'''
@@ -178,20 +178,20 @@ connexion=f'''<main id="contenu" class="connexion"><div class="wrap">
   <dl class="aide">
     <div><dt>La page ne s’ouvre pas</dt><dd>Nameless n’est pas démarré. Lancez-le depuis le dossier Applications, puis cliquez de nouveau.</dd></div>
     <div><dt>Vous êtes sur un téléphone ou un autre ordinateur</dt><dd>L’outil s’ouvre seulement sur l’ordinateur où il est installé.</dd></div>
-    <div><dt>Vous n’avez pas encore Nameless</dt><dd><a class="link" href="/installer/">Installez-le sur votre Mac</a>, ou <a class="link" href="{DEMO}">demandez une démonstration</a>.</dd></div>
+    <div><dt>Vous n’avez pas encore Nameless</dt><dd><a class="link" href="/installer/">Demandez-le pour votre Mac</a>, ou <a class="link" href="{DEMO}">demandez une démonstration</a>.</dd></div>
   </dl>
 </div></main>'''
-PAQUET='https://github.com/bringme5guys/nameless-site/releases/latest/download/Nameless.pkg'
+DEMANDE='mailto:hello@bekovo.com?subject=Installer%20Nameless&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20installer%20Nameless.%0A%0AMon%20m%C3%A9tier%20%3A%20%0AMon%20Mac%20(M1%20ou%20plus%20r%C3%A9cent%20%3F)%20%3A%20%0A'
 EMPREINTE=open('empreinte.txt').read().split()[0]
 installer=f'''<main id="contenu" class="connexion"><div class="wrap">
   <h1 class="grand">Installer Nameless sur votre Mac</h1>
-  <p class="lead">Un seul fichier, avec tout ce qu’il faut dedans. Le masquage se fait ensuite sur votre Mac, même sans internet.</p>
-  <div class="actions"><a class="btn btn--accent btn--xl" href="{PAQUET}">Télécharger Nameless</a></div>
-  <p class="requis">Fichier de 121 Mo. Mac Apple Silicon (M1 ou plus récent), macOS 13.5 ou plus. Pour vérifier votre Mac : menu Pomme, « À propos de ce Mac ».</p>
-  <h2 class="moyen">Une fois le fichier téléchargé</h2>
+  <p class="lead">Nameless est fourni sur demande : écrivez-nous, nous vous envoyons le fichier d’installation. Le masquage se fait ensuite sur votre Mac, même sans internet.</p>
+  <div class="actions"><a class="btn btn--accent btn--xl" href="{DEMANDE}">Demander Nameless par mail</a></div>
+  <p class="requis">Il vous faut un Mac Apple Silicon (M1 ou plus récent), macOS 13.5 ou plus. Pour vérifier votre Mac : menu Pomme, « À propos de ce Mac ».</p>
+  <h2 class="moyen">Une fois le fichier reçu</h2>
   <ol class="pose">
     <li><h3>Ouvrez Nameless.pkg</h3><p>macOS affiche un avertissement : cette version n’est pas encore signée auprès d’Apple, il ne peut donc pas en vérifier l’origine. Fermez le message sans jeter le fichier.</p></li>
-    <li><h3>Autorisez l’ouverture</h3><p>Dans Réglages Système, Confidentialité et sécurité, descendez jusqu’à Nameless.pkg et cliquez sur « Ouvrir quand même ». Ne le faites que pour un fichier téléchargé depuis cette page.</p></li>
+    <li><h3>Autorisez l’ouverture</h3><p>Dans Réglages Système, Confidentialité et sécurité, descendez jusqu’à Nameless.pkg et cliquez sur « Ouvrir quand même ». Ne le faites que pour un fichier que nous vous avons envoyé.</p></li>
     <li><h3>Suivez l’installation</h3><p>Nameless se range dans le dossier Applications. Lancez-le de là : il s’ouvre dans votre navigateur.</p></li>
     <li><h3>Confirmez votre identité</h3><p>Avec Touch ID ou le mot de passe de votre Mac. Aucun compte à créer chez nous.</p></li>
     <li><h3>Ajoutez votre clé Claude</h3><p>Elle se crée sur platform.claude.com, avec votre propre compte, qui vous facture les analyses. Sans clé, vous pouvez déjà masquer un document et l’exporter.</p></li>
@@ -208,4 +208,4 @@ open('index.html','w').write(page('Nameless by Kovo : l’IA sur vos documents c
 os.makedirs('connexion',exist_ok=True)
 open('connexion/index.html','w').write(page('Se connecter à Nameless','Ouvrez Nameless sur l’ordinateur où il est installé.','/connexion/',connexion))
 os.makedirs('installer',exist_ok=True)
-open('installer/index.html','w').write(page('Installer Nameless sur votre Mac','Téléchargez Nameless pour Mac Apple Silicon et suivez les cinq étapes d’installation.','/installer/',installer))
+open('installer/index.html','w').write(page('Installer Nameless sur votre Mac','Demandez Nameless pour votre Mac et suivez les cinq étapes d’installation.','/installer/',installer))
