@@ -7,7 +7,7 @@ pied=''.join(f'<li><a href="https://{d}" target="_blank" rel="noopener">{n}{EXT}
 R=lambda x:f'<span class="repere">⟦{x}⟧</span>'
 N=lambda x:f'<span class="nom">{x}</span>'
 logo=lambda a:f'<img class="only-dark" src="/assets/nameless-dark.svg" alt="{a}" width="144" height="40"><img class="only-light" src="/assets/nameless-light.svg" alt="{a}" width="144" height="40">'
-etapes=[('Déposez le document','PDF, Word ou texte. Il est lu sur votre ordinateur. Vous posez votre question à côté, avec vos mots.'),
+etapes=[('Déposez vos pièces','Une ou plusieurs, en PDF, Word ou texte. Tout est lu sur votre ordinateur. Vous posez votre question à côté, avec vos mots.'),
 ('Tranchez les mots inconnus','Les noms repérés sont remplacés par des repères. Tout mot que l’outil ne reconnaît pas vous est soumis : masquer ou laisser visible. Tant qu’il en reste un, rien ne part.'),
 ('Relisez ce qui part','Vous voyez exactement le texte que Claude va recevoir, question comprise. Vous pouvez encore masquer un mot, puis vous envoyez.'),
 ('Lisez la réponse','Claude raisonne sur les repères. Les vrais noms sont remis à leur place sur votre ordinateur.')]
@@ -15,9 +15,15 @@ et=''.join(f'<li class="principle"><p class="mono">ÉTAPE {i}</p><h3>{t}</h3><p>
 lignes=[('Le document d’origine','Reste sur votre ordinateur. Il n’est envoyé ni à Kovo, ni à Claude.'),
 ('La table des noms','Le lien entre chaque repère et le vrai nom est chiffré (AES-256) sur votre ordinateur.'),
 ('Vos conversations','Chiffrées elles aussi, et rangées dans vos dossiers.'),
-('Ce que reçoit Claude','Le texte masqué et votre question masquée. Rien d’autre du dossier.'),
+('Ce que reçoit Claude','Le texte masqué des pièces que vous envoyez et vos questions masquées. Jamais le nom des fichiers.'),
 ('Votre accès','Un lien reçu par mail, valable 15 minutes. L’outil se verrouille après 30 minutes sans activité.')]
 li=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in lignes)
+cas=[('Plusieurs pièces à la fois','Contrat, courrier, assignation : une même personne garde le même repère dans tout le dossier, et vous ajoutez une pièce quand vous voulez.'),
+('Ce que le fichier Word cache','Commentaires, texte supprimé mais encore présent, nom de l’auteur : l’outil vous les montre. Ils ne partent que si vous choisissez de les joindre.'),
+('Les données de santé','Maladies, blessures et traitements repérés sont masqués par défaut. Vous les laissez visibles si l’analyse en dépend, par exemple pour un dommage corporel.'),
+('Les listes du cabinet','Les noms à toujours masquer, et ceux à toujours laisser visibles, comme vos tribunaux.'),
+('L’export en Word','La réponse avec les vrais noms, ou une pièce masquée à transmettre à un confrère ou à un expert.')]
+ca=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in cas)
 html=f'''<!doctype html>
 <html lang="fr" data-theme="dark">
 <head>
@@ -44,7 +50,7 @@ html=f'''<!doctype html>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="topbar"><div class="wrap topbar__in">
   <a class="brand" href="/">{logo('Nameless by Kovo, accueil')}</a>
-  <nav class="nav" aria-label="Navigation principale"><a href="#parcours">Le parcours</a><a href="#donnees">Vos données</a><a href="#limites">Les limites</a></nav>
+  <nav class="nav" aria-label="Navigation principale"><a href="#parcours">Le parcours</a><a href="#dossiers">Vos dossiers</a><a href="#donnees">Vos données</a><a href="#limites">Les limites</a></nav>
   <details class="switcher"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span class="switcher__txt">Applications</span><svg class="ic ic-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
   <div class="switcher__menu"><p class="mono switcher__label">APPLICATIONS KOVO</p>{menu}<a class="t-nameless" href="/" aria-current="page"><span class="dot"></span><span><strong>Nameless</strong><small>staynameless.eu</small></span></a></div></details>
   <button class="iconbtn" type="button" id="theme-toggle" aria-label="Passer en thème clair"><svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
@@ -69,21 +75,25 @@ html=f'''<!doctype html>
   <header class="section__head"><h2>Rien ne part sans votre relecture</h2><p>Quatre étapes, toujours les mêmes, du document à la réponse.</p></header>
   <ol class="principles etapes">{et}</ol>
 </div></section>
-<section id="donnees" class="section section--alt"><div class="wrap deux">
+<section id="dossiers" class="section section--alt"><div class="wrap deux">
+  <header class="section__head"><h2>Fait pour de vrais dossiers</h2><p>Un nom ne se trouve pas seulement dans le texte d’un contrat. Nameless regarde aussi là où on l’oublie.</p></header>
+  <dl class="lignes">{ca}</dl>
+</div></section>
+<section id="donnees" class="section"><div class="wrap deux">
   <header class="section__head"><h2>Où vont vos données</h2><p>Nameless s’installe sur votre ordinateur. Le masquage s’y fait entièrement, avec Presidio, un outil open source, et des règles propres aux documents français.</p></header>
   <dl class="lignes">{li}</dl>
 </div></section>
-<section id="limites" class="section"><div class="wrap deux">
+<section id="limites" class="section section--alt"><div class="wrap deux">
   <header class="section__head"><h2>Ce que le masquage ne fait pas</h2><p>Votre secret professionnel mérite une réponse précise, pas une promesse de risque nul.</p></header>
   <ul class="demo__list">
     <li><span>Un dossier peut rester reconnaissable sans aucun nom : « le maire de la commune » en dit parfois assez. Votre relecture reste nécessaire.</span></li>
-    <li><span>Un nom qui est aussi un mot courant, comme « rose », peut échapper au repérage.</span></li>
+    <li><span>Un nom qui est aussi un mot courant, comme « rose », peut échapper au repérage. Un terme médical rare aussi.</span></li>
     <li><span>Au sens du RGPD, le masquage est une pseudonymisation : les données restent des données personnelles.</span></li>
     <li><span>Avec le modèle utilisé par défaut, Anthropic, l’éditeur de Claude, peut conserver le texte masqué 30 jours.</span></li>
-    <li><span>L’outil fonctionne aujourd’hui sur Mac et ne lit pas les documents scannés.</span></li>
+    <li><span>L’outil fonctionne aujourd’hui sur Mac et ne lit ni les documents scannés, ni les annotations d’un PDF. L’export en Word reprend le texte, pas la mise en page.</span></li>
   </ul>
 </div></section>
-<section id="contact" class="section section--alt"><div class="wrap deux">
+<section id="contact" class="section"><div class="wrap deux">
   <header class="section__head"><h2>Voir Nameless à l’œuvre</h2><p>L’outil est un prototype, montré sur demande. La démonstration se fait sur un document inventé : ne nous envoyez aucune pièce de vos dossiers.</p></header>
   <div class="panel"><h3>Demander une démonstration</h3><p>Écrivez-nous en précisant votre domaine de droit et le type de documents que vous relisez le plus.</p><a class="btn btn--accent" href="mailto:hello@bekovo.com?subject=D%C3%A9monstration%20Nameless">Écrire à hello@bekovo.com</a><p>Vous pouvez aussi passer par <a class="link" href="https://bekovo.com/contact/">le formulaire de Kovo</a>.</p></div>
 </div></section>
@@ -91,7 +101,7 @@ html=f'''<!doctype html>
 <footer class="footer"><div class="wrap"><div class="footer__grid">
   <div class="footer__brand">{logo('Nameless by Kovo')}<p class="sig" lang="en">Everything works together.</p><p>Un outil <a class="link" href="https://bekovo.com/">Kovo</a>.</p></div>
   <nav aria-labelledby="ft-outils"><h2 id="ft-outils">Outils</h2><ul>{pied}</ul></nav>
-  <nav aria-labelledby="ft-site"><h2 id="ft-site">Nameless</h2><ul><li><a href="#parcours">Le parcours</a></li><li><a href="#donnees">Vos données</a></li><li><a href="#limites">Les limites</a></li></ul></nav>
+  <nav aria-labelledby="ft-site"><h2 id="ft-site">Nameless</h2><ul><li><a href="#parcours">Le parcours</a></li><li><a href="#dossiers">Vos dossiers</a></li><li><a href="#donnees">Vos données</a></li><li><a href="#limites">Les limites</a></li></ul></nav>
   <div><h2>Contact</h2><ul><li><a href="mailto:hello@bekovo.com">hello@bekovo.com</a></li><li><a href="https://bekovo.com/confidentialite/">Confidentialité</a></li></ul></div>
 </div><div class="footer__bottom"><p class="mono">© 2026 Kovo</p><p class="mono">Ce site n’utilise ni cookie ni mesure d’audience.</p></div></div></footer>
 <script src="/assets/site.js" defer></script>
