@@ -14,7 +14,7 @@ def typo(h):
     # espaces insécables à la française, et ponctuation solidaire du nom qui la précède
     h=''.join(x if x[:1]=='<' else re.sub(r'(?<=\d) (?=\d{3}\b)','\u202f',x) for x in re.split(r'(<[^>]+>)',h))  # jamais dans une balise : coordonnées des schémas
     h=re.sub(r' (?=[?:;»%](?:[ <]|$))','\u00a0',h).replace('« ','«\u00a0')
-    return re.sub(r'(<button type="button" class="n".*?</button>|<span class="n n--.*?</span></span>)([.,])',r'<span class="col">\1\2</span>',h)
+    return re.sub(r'(<button type="button" class="n"(?:(?!</button>).)*</button>|<span class="n (?:(?!</span></span>).)*</span></span>)([.,])',r'<span class="col">\1\2</span>',h)
 def page(titre,desc,url,corps,script=''):
     return f'''<!doctype html>
 <html lang="fr" data-theme="dark">
@@ -36,7 +36,7 @@ def page(titre,desc,url,corps,script=''):
 <link rel="canonical" href="https://staynameless.eu{url}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css?v=1">
-<link rel="stylesheet" href="/nameless.css?v=6">
+<link rel="stylesheet" href="/nameless.css?v=7">
 </head>
 <body class="t-nameless">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -59,18 +59,24 @@ def page(titre,desc,url,corps,script=''):
 </body>
 </html>
 '''
+# La même page deux fois, l'une sur l'autre : les noms à gauche du mur, les repères à droite.
+_h=f'''<p class="acte__t">Note au comité de direction</p>
+<p>{N('Claire Aubert','Personne 1')} propose le rachat de la société {N('Verdane Logistique','Société 1')} pour {N('14 millions d’euros','Montant 1')}. Le vendeur, {N('Hugo Delattre','Personne 2')}, se retire pour raison de santé : {N('insuffisance cardiaque','Santé 1')}.</p>
+<p>Le premier client pèse plus du tiers des ventes. Son contrat se termine en mars. Faut-il signer avant ?</p>'''
+face=f'''<div class="face" id="face"><div class="face__t"><p>Sur votre ordinateur</p><p>Ce que Claude reçoit</p></div>
+<div class="face__p"><div class="planche">{_h}</div><div class="planche planche--m" aria-hidden="true">{_h}</div><input type="range" id="mur" min="0" max="100" value="50" aria-label="Déplacer le mur entre votre document et ce que Claude reçoit" hidden><span class="face__m" aria-hidden="true"><i></i></span></div></div>'''
 DEMO='mailto:hello@bekovo.com?subject=D%C3%A9monstration%20Nameless'
 juridique=f'''<div class="acte" data-doc="juridique">
       <p class="acte__t">Contrat de travaux</p>
       <p>Entre la société {B('Bertin Rénovation','Société 1','s1')} et Mme {B('Claire Aubert','Personne 1','p1')}, demeurant {B('14 rue des Tanneurs','Adresse 1','a1')}, {B('59800 Lille','Lieu 1','l1')}.</p>
-      <p><b>Article 3.</b> Le chantier est livré avant le 30 juin. Au-delà, {B('Bertin Rénovation','Société 1','s1')} doit 50 euros par jour, dans la limite de 1 000 euros.</p>
-      <p><b>Article 5.</b> L’acompte de 12 000 euros versé par Mme {B('Aubert','Personne 1b','p1b')} reste acquis à l’entreprise, même si le chantier ne commence pas.</p>
+      <p><b>Article 3.</b> Le chantier est livré avant le 30 juin. Au-delà, {B('Bertin Rénovation','Société 1','s1')} doit {B('50 euros','Montant 3','e3')} par jour, dans la limite de {B('1 000 euros','Montant 2','e2')}.</p>
+      <p><b>Article 5.</b> L’acompte de {B('12 000 euros','Montant 1','e1')} versé par Mme {B('Aubert','Personne 1b','p1b')} reste acquis à l’entreprise, même si le chantier ne commence pas.</p>
       <p><b>Article 8.</b> Le présent contrat s’inscrit dans le projet {B('Halcyon','Autre 1','x')}.</p>
     </div>'''
 entreprise=f'''<div class="acte" data-doc="entreprise" hidden>
       <p class="acte__t">Note au comité de direction</p>
-      <p>Le projet {B('Halcyon','Autre 1','x')} prévoit le rachat de la société {B('Verdane Logistique','Société 2','s2')} pour 14 millions d’euros.</p>
-      <p>Son premier client, la société {B('Ormeval Distribution','Société 1','s1')}, pèse 38 % du chiffre d’affaires. Son contrat se termine en mars.</p>
+      <p>Le projet {B('Halcyon','Autre 1','x')} prévoit le rachat de la société {B('Verdane Logistique','Société 2','s2')} pour {B('14 millions d’euros','Montant 1','e1')}.</p>
+      <p>Son premier client, la société {B('Ormeval Distribution','Société 1','s1')}, pèse {B('38 %','Pourcentage 1','f1')} du chiffre d’affaires. Son contrat se termine en mars.</p>
       <p>M. {B('Hugo Delattre','Personne 1','p1')} mène la négociation. L’annonce est prévue le 12 mai.</p>
     </div>'''
 sante=f'''<div class="acte" data-doc="sante" hidden>
@@ -95,10 +101,14 @@ accueil=f'''<main id="contenu">
 <section class="ouverture"><div class="wrap">
   <h1 class="geant"><span>Claude lit le dossier.</span> <span>Pas le nom de {N('Claire Aubert','Personne 1','n--lever')}.</span></h1>
   <div class="ouverture__bas">
-    <p class="lead">Contrat, projet de rachat, compte rendu médical : Nameless masque les noms sur votre ordinateur avant l’envoi. Claude analyse sans savoir de qui il s’agit, puis les vrais noms reviennent dans la réponse.</p>
+    <p class="lead">Contrat, projet de rachat, compte rendu médical : Nameless masque les noms, et les montants si vous le voulez, avant l’envoi. Les vrais noms reviennent dans la réponse.</p>
     <div class="actions"><a class="btn btn--accent btn--xl" href="#essai">Masquer un document</a><a class="btn btn--ghost btn--xl" href="/connexion/">Se connecter</a></div>
   </div>
-  <div id="trajet" class="trajet">{trajet()}</div>
+  {face}
+</div></section>
+<section id="trajet" class="trajet"><div class="wrap">
+  <h2 class="grand">Le trajet d’un document</h2>
+  {trajet()}
 </div></section>
 <section id="essai" class="essai"><div class="wrap">
   <h2 class="grand">Masquez un document de votre métier</h2>
@@ -145,7 +155,7 @@ accueil=f'''<main id="contenu">
   <h2 class="grand">Ce que le masquage ne fait pas</h2>
   <ul>
     <li>Un dossier peut rester reconnaissable sans aucun nom : « le maire de la commune » en dit parfois assez. Votre relecture reste nécessaire.</li>
-    <li>En entreprise, les montants, les pourcentages et la plupart des dates restent visibles. S’ils sont stratégiques, masquez-les vous-même avant l’envoi.</li>
+    <li>Les montants et les pourcentages restent visibles tant que vous n’activez pas leur masquage. Une fois masqués, Claude ne peut plus calculer avec. La plupart des dates restent visibles.</li>
     <li>En santé, la liste des termes médicaux est incomplète et les symptômes décrits en phrases restent visibles. L’outil n’est pas présenté comme conforme aux règles d’hébergement des données de santé.</li>
     <li>Un nom qui est aussi un mot courant, comme « rose », peut échapper au repérage.</li>
     <li>Au sens du RGPD, le masquage est une pseudonymisation : les données restent des données personnelles.</li>
@@ -172,6 +182,6 @@ connexion=f'''<main id="contenu" class="connexion"><div class="wrap">
   </dl>
 </div></main>'''
 import os
-open('index.html','w').write(page('Nameless by Kovo : l’IA sur vos documents confidentiels, sans les noms','Nameless masque les noms de vos documents sur votre ordinateur. Claude analyse la version masquée, puis les vrais noms reviennent dans la réponse. Pour les avocats, les entreprises et la santé.','/',accueil,'<script src="/assets/essai.js?v=3" defer></script>'))
+open('index.html','w').write(page('Nameless by Kovo : l’IA sur vos documents confidentiels, sans les noms','Nameless masque les noms de vos documents sur votre ordinateur. Claude analyse la version masquée, puis les vrais noms reviennent dans la réponse. Pour les avocats, les entreprises et la santé.','/',accueil,'<script src="/assets/essai.js?v=4" defer></script>'))
 os.makedirs('connexion',exist_ok=True)
 open('connexion/index.html','w').write(page('Se connecter à Nameless','Ouvrez Nameless sur l’ordinateur où il est installé.','/connexion/',connexion))
