@@ -197,3 +197,10 @@
 @media (max-width:640px){.brand img{height:34px}.etapes{gap:14px;font-size:13px;justify-content:space-between}.btn--xl{flex:1 1 100%}.actions{width:100%}.lead{font-size:17px}}
 html{scroll-padding-top:80px}
 #essai{scroll-margin-top:18px}
+.requis{margin:14px 0 0;max-width:62ch;color:var(--text-2);font-size:15px}
+.moyen{margin:clamp(48px,6vw,80px) 0 0;font-size:24px}
+.pose{list-style:none;counter-reset:p;margin:20px 0 0;padding:0;max-width:760px}
+.pose li{counter-increment:p;display:grid;grid-template-columns:40px 1fr;padding:18px 0;border-top:1px solid var(--border-strong)}
+.pose li::before{content:counter(p);grid-row:span 2;font-size:22px;line-height:1.2;font-weight:600;color:var(--text)}
+.pose h3{margin:0;font-size:16px;line-height:1.6}.pose p{margin:4px 0 0;color:var(--text-2);font-size:15px}
+.empreinte{overflow-wrap:anywhere;font-size:13px;color:var(--text)}

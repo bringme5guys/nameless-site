@@ -36,7 +36,7 @@ def page(titre,desc,url,corps,script=''):
 <link rel="canonical" href="https://staynameless.eu{url}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css?v=1">
-<link rel="stylesheet" href="/nameless.css?v=7">
+<link rel="stylesheet" href="/nameless.css?v=8">
 </head>
 <body class="t-nameless">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -52,7 +52,7 @@ def page(titre,desc,url,corps,script=''):
 <footer class="footer"><div class="wrap"><div class="footer__grid">
   <div class="footer__brand">{logo('Nameless by Kovo')}<p class="sig" lang="en">Everything works together.</p><p>Un outil <a class="link" href="https://bekovo.com/">Kovo</a>.</p></div>
   <nav aria-labelledby="ft-outils"><h2 id="ft-outils">Outils</h2><ul>{pied}</ul></nav>
-  <nav aria-labelledby="ft-site"><h2 id="ft-site">Nameless</h2><ul><li><a href="/#trajet">Le trajet</a></li><li><a href="/#essai">Essayer</a></li><li><a href="/#detection">Le masquage</a></li><li><a href="/#donnees">Vos données</a></li><li><a href="/#limites">Les limites</a></li><li><a href="/connexion/">Se connecter</a></li></ul></nav>
+  <nav aria-labelledby="ft-site"><h2 id="ft-site">Nameless</h2><ul><li><a href="/#trajet">Le trajet</a></li><li><a href="/#essai">Essayer</a></li><li><a href="/#detection">Le masquage</a></li><li><a href="/#donnees">Vos données</a></li><li><a href="/#limites">Les limites</a></li><li><a href="/installer/">Installer</a></li><li><a href="/connexion/">Se connecter</a></li></ul></nav>
   <div><h2>Contact</h2><ul><li><a href="mailto:hello@bekovo.com">hello@bekovo.com</a></li><li><a href="https://bekovo.com/confidentialite/">Confidentialité</a></li></ul></div>
 </div><div class="footer__bottom"><p class="mono">© 2026 Kovo</p><p class="mono">Ce site n’utilise ni cookie ni mesure d’audience.</p></div></div></footer>
 <script src="/assets/site.js" defer></script>{script}
@@ -102,7 +102,7 @@ accueil=f'''<main id="contenu">
   <h1 class="geant"><span>Claude lit le dossier.</span> <span>Pas le nom de {N('Claire Aubert','Personne 1','n--lever')}.</span></h1>
   <div class="ouverture__bas">
     <p class="lead">Contrat, projet de rachat, compte rendu médical : Nameless masque les noms, et les montants si vous le voulez, avant l’envoi. Les vrais noms reviennent dans la réponse.</p>
-    <div class="actions"><a class="btn btn--accent btn--xl" href="#essai">Masquer un document</a><a class="btn btn--ghost btn--xl" href="/connexion/">Se connecter</a></div>
+    <div class="actions"><a class="btn btn--accent btn--xl" href="/installer/">Installer Nameless</a><a class="btn btn--ghost btn--xl" href="#essai">Essayer sur un exemple</a></div>
   </div>
   {face}
 </div></section>
@@ -149,7 +149,7 @@ accueil=f'''<main id="contenu">
 <section id="donnees" class="frontiere"><div class="wrap">
   <h2 class="grand">Ce qui passe, ce qui reste</h2>
   {passage}
-  <p class="acces">La table des noms et vos conversations sont chiffrées en AES-256. On entre par un lien reçu par mail, valable 15 minutes, et l’outil se verrouille après 30 minutes sans activité.</p>
+  <p class="acces">La table des noms et vos conversations sont chiffrées en AES-256. On entre avec Touch ID ou le mot de passe du Mac, et l’outil se verrouille après 30 minutes sans activité.</p>
 </div></section>
 <section id="limites" class="limites"><div class="wrap">
   <h2 class="grand">Ce que le masquage ne fait pas</h2>
@@ -160,28 +160,52 @@ accueil=f'''<main id="contenu">
     <li>Un nom qui est aussi un mot courant, comme « rose », peut échapper au repérage.</li>
     <li>Au sens du RGPD, le masquage est une pseudonymisation : les données restent des données personnelles.</li>
     <li>Avec le modèle utilisé par défaut, Anthropic, l’éditeur de Claude, peut conserver le texte masqué 30 jours.</li>
-    <li>L’outil fonctionne aujourd’hui sur Mac et ne lit ni les documents scannés, ni les annotations d’un PDF. L’export en Word reprend le texte, pas la mise en page.</li>
+    <li>L’outil fonctionne aujourd’hui sur Mac Apple Silicon (M1 ou plus récent) et ne lit ni les documents scannés, ni les annotations d’un PDF. L’export en Word reprend le texte, pas la mise en page.</li>
   </ul>
 </div></section>
 <section id="contact" class="fin"><div class="wrap">
   <h2 class="geant geant--fin">Voyez-le travailler sur un document.</h2>
   <div class="ouverture__bas">
-    <p class="lead">Nameless est un prototype, montré sur demande et sur un document inventé. Écrivez-nous votre métier et le type de documents que vous relisez le plus. N’envoyez aucun vrai document.</p>
-    <div class="actions"><a class="btn btn--accent btn--xl" href="{DEMO}">Demander une démonstration</a><a class="btn btn--ghost btn--xl" href="https://bekovo.com/contact/">Passer par le formulaire</a></div>
+    <p class="lead">Nameless est un prototype : installez-le et commencez par un document sans enjeu. Pour une démonstration, écrivez-nous votre métier et le type de documents que vous relisez. N’envoyez aucun vrai document.</p>
+    <div class="actions"><a class="btn btn--accent btn--xl" href="/installer/">Installer Nameless</a><a class="btn btn--ghost btn--xl" href="{DEMO}">Demander une démonstration</a></div>
   </div>
 </div></section>
 </main>'''
 connexion=f'''<main id="contenu" class="connexion"><div class="wrap">
   <h1 class="grand">Se connecter à Nameless</h1>
-  <p class="lead">Nameless est installé sur votre ordinateur, pas sur ce site : vos documents d’origine y restent. Ce bouton ouvre l’outil sur cette machine. Vous y recevrez votre lien de connexion par mail.</p>
+  <p class="lead">Nameless est installé sur votre ordinateur, pas sur ce site : vos documents d’origine y restent. Ce bouton ouvre l’outil sur cette machine. Vous confirmez ensuite votre identité.</p>
   <div class="actions"><a class="btn btn--accent btn--xl" href="http://localhost:8110/">Ouvrir Nameless sur cet ordinateur</a></div>
   <dl class="aide">
-    <div><dt>La page ne s’ouvre pas</dt><dd>Nameless n’est pas démarré. Lancez-le, puis cliquez de nouveau.</dd></div>
+    <div><dt>La page ne s’ouvre pas</dt><dd>Nameless n’est pas démarré. Lancez-le depuis le dossier Applications, puis cliquez de nouveau.</dd></div>
     <div><dt>Vous êtes sur un téléphone ou un autre ordinateur</dt><dd>L’outil s’ouvre seulement sur l’ordinateur où il est installé.</dd></div>
-    <div><dt>Vous n’avez pas encore Nameless</dt><dd><a class="link" href="{DEMO}">Demandez une démonstration</a>, l’outil est montré sur demande.</dd></div>
+    <div><dt>Vous n’avez pas encore Nameless</dt><dd><a class="link" href="/installer/">Installez-le sur votre Mac</a>, ou <a class="link" href="{DEMO}">demandez une démonstration</a>.</dd></div>
+  </dl>
+</div></main>'''
+PAQUET='https://github.com/bringme5guys/nameless-site/releases/latest/download/Nameless.pkg'
+EMPREINTE=open('empreinte.txt').read().split()[0]
+installer=f'''<main id="contenu" class="connexion"><div class="wrap">
+  <h1 class="grand">Installer Nameless sur votre Mac</h1>
+  <p class="lead">Un seul fichier, avec tout ce qu’il faut dedans. Le masquage se fait ensuite sur votre Mac, même sans internet.</p>
+  <div class="actions"><a class="btn btn--accent btn--xl" href="{PAQUET}">Télécharger Nameless</a></div>
+  <p class="requis">Fichier de 121 Mo. Mac Apple Silicon (M1 ou plus récent), macOS 13.5 ou plus. Pour vérifier votre Mac : menu Pomme, « À propos de ce Mac ».</p>
+  <h2 class="moyen">Une fois le fichier téléchargé</h2>
+  <ol class="pose">
+    <li><h3>Ouvrez Nameless.pkg</h3><p>macOS affiche un avertissement : cette version n’est pas encore signée auprès d’Apple, il ne peut donc pas en vérifier l’origine. Fermez le message sans jeter le fichier.</p></li>
+    <li><h3>Autorisez l’ouverture</h3><p>Dans Réglages Système, Confidentialité et sécurité, descendez jusqu’à Nameless.pkg et cliquez sur « Ouvrir quand même ». Ne le faites que pour un fichier téléchargé depuis cette page.</p></li>
+    <li><h3>Suivez l’installation</h3><p>Nameless se range dans le dossier Applications. Lancez-le de là : il s’ouvre dans votre navigateur.</p></li>
+    <li><h3>Confirmez votre identité</h3><p>Avec Touch ID ou le mot de passe de votre Mac. Aucun compte à créer chez nous.</p></li>
+    <li><h3>Ajoutez votre clé Claude</h3><p>Elle se crée sur platform.claude.com, avec votre propre compte, qui vous facture les analyses. Sans clé, vous pouvez déjà masquer un document et l’exporter.</p></li>
+  </ol>
+  <dl class="aide">
+    <div><dt>Votre Mac a une puce Intel, ou vous êtes sur Windows</dt><dd>Nameless n’y fonctionne pas encore. <a class="link" href="{DEMO}">Écrivez-nous</a> pour être prévenu.</dd></div>
+    <div><dt>« Ouvrir quand même » n’apparaît pas</dt><dd>Votre Mac est sans doute géré par votre entreprise. Demandez à votre service informatique.</dd></div>
+    <div><dt>Vérifier le fichier</dt><dd>Son empreinte SHA-256 doit être <code class="empreinte">{EMPREINTE}</code></dd></div>
+    <div><dt>Mettre à jour ou retirer Nameless</dt><dd>Pour mettre à jour, réinstallez par-dessus : vos conversations restent. Pour le retirer, mettez l’application à la corbeille. Vos conversations chiffrées sont dans Bibliothèque, Application Support, Nameless.</dd></div>
   </dl>
 </div></main>'''
 import os
 open('index.html','w').write(page('Nameless by Kovo : l’IA sur vos documents confidentiels, sans les noms','Nameless masque les noms de vos documents sur votre ordinateur. Claude analyse la version masquée, puis les vrais noms reviennent dans la réponse. Pour les avocats, les entreprises et la santé.','/',accueil,'<script src="/assets/essai.js?v=4" defer></script>'))
 os.makedirs('connexion',exist_ok=True)
 open('connexion/index.html','w').write(page('Se connecter à Nameless','Ouvrez Nameless sur l’ordinateur où il est installé.','/connexion/',connexion))
+os.makedirs('installer',exist_ok=True)
+open('installer/index.html','w').write(page('Installer Nameless sur votre Mac','Téléchargez Nameless pour Mac Apple Silicon et suivez les cinq étapes d’installation.','/installer/',installer))
