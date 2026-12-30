@@ -36,7 +36,7 @@ def page(titre,desc,url,corps,script=''):
 <link rel="canonical" href="https://staynameless.eu{url}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css?v=1">
-<link rel="stylesheet" href="/nameless.css?v=8">
+<link rel="stylesheet" href="/nameless.css?v=9">
 </head>
 <body class="t-nameless">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -86,7 +86,7 @@ sante=f'''<div class="acte" data-doc="sante" hidden>
       <p>Contrôle prévu à {B('Roubaix','Lieu 1','l1')}. À joindre au {B('06 12 34 56 78','Téléphone 1','t1')}.</p>
     </div>'''
 # Qui repère quoi : relevé détecteur par détecteur sur cette phrase, avec le moteur de Nameless.
-DET=['Vocabulaire médical','Règles françaises','Presidio','Langue du Mac','Dictionnaire']
+DET=['Vocabulaire médical','Règles françaises','Presidio','Langue (Mac)','Dictionnaire']
 MOTS=[('Claire Aubert',[1,2,3],'Personne 1'),('06 12 34 56 78',[1,2],'Téléphone 1'),('hernie discale',[0],'Santé 1'),('Bertin Rénovation',[1],'Société 1'),('Halcyon',[4],None)]
 def ligne(v,vus,rep):
     c=''.join(f'<td class="{"vu" if i in vus else ""}{" apres" if i>vus[0] else ""}">'+(f'<span>{DET[i]}</span>' if i in vus else '')+'</td>' for i in range(5))
@@ -127,7 +127,7 @@ accueil=f'''<main id="contenu">
   <h2 class="grand">Cinq lectures avant l’envoi</h2>
   <p class="phrase">« Mme Claire Aubert, joignable au 06 12 34 56 78, souffre d’une hernie discale depuis le chantier Halcyon de la société Bertin Rénovation. »</p>
   {circuit}
-  <p class="legende">Un seul détecteur suffit pour masquer un mot. S’il est inconnu du dictionnaire, l’envoi reste bloqué jusqu’à votre décision.</p>
+  <p class="legende">Un seul détecteur suffit pour masquer un mot. Sur Windows, la lecture propre au Mac manque : l’outil vous demande plus souvent de trancher. S’il est inconnu du dictionnaire, l’envoi reste bloqué jusqu’à votre décision.</p>
 </div></section>
 <section id="dossiers" class="pieces2"><div class="wrap cas">
   <article>
@@ -149,7 +149,7 @@ accueil=f'''<main id="contenu">
 <section id="donnees" class="frontiere"><div class="wrap">
   <h2 class="grand">Ce qui passe, ce qui reste</h2>
   {passage}
-  <p class="acces">La table des noms et vos conversations sont chiffrées en AES-256. On entre avec Touch ID ou le mot de passe du Mac, et l’outil se verrouille après 30 minutes sans activité.</p>
+  <p class="acces">La table des noms et vos conversations sont chiffrées en AES-256. On entre avec Touch ID, Windows Hello ou le mot de passe de l’ordinateur, et l’outil se verrouille après 30 minutes sans activité.</p>
 </div></section>
 <section id="limites" class="limites"><div class="wrap">
   <h2 class="grand">Ce que le masquage ne fait pas</h2>
@@ -160,7 +160,7 @@ accueil=f'''<main id="contenu">
     <li>Un nom qui est aussi un mot courant, comme « rose », peut échapper au repérage.</li>
     <li>Au sens du RGPD, le masquage est une pseudonymisation : les données restent des données personnelles.</li>
     <li>Avec le modèle utilisé par défaut, Anthropic, l’éditeur de Claude, peut conserver le texte masqué 30 jours.</li>
-    <li>L’outil fonctionne aujourd’hui sur Mac Apple Silicon (M1 ou plus récent) et ne lit ni les documents scannés, ni les annotations d’un PDF. L’export en Word reprend le texte, pas la mise en page.</li>
+    <li>L’outil fonctionne sur Mac Apple Silicon (M1 ou plus récent) et sur PC Windows 10 ou 11. Il ne lit ni les documents scannés, ni les annotations d’un PDF. L’export en Word reprend le texte, pas la mise en page.</li>
   </ul>
 </div></section>
 <section id="contact" class="fin"><div class="wrap">
@@ -176,31 +176,33 @@ connexion=f'''<main id="contenu" class="connexion"><div class="wrap">
   <p class="lead">Nameless est installé sur votre ordinateur, pas sur ce site : vos documents d’origine y restent. Ce bouton ouvre l’outil sur cette machine. Vous confirmez ensuite votre identité.</p>
   <div class="actions"><a class="btn btn--accent btn--xl" href="http://localhost:8110/">Ouvrir Nameless sur cet ordinateur</a></div>
   <dl class="aide">
-    <div><dt>La page ne s’ouvre pas</dt><dd>Nameless n’est pas démarré. Lancez-le depuis le dossier Applications, puis cliquez de nouveau.</dd></div>
+    <div><dt>La page ne s’ouvre pas</dt><dd>Nameless n’est pas démarré. Lancez-le depuis le dossier Applications sur Mac, ou le menu Démarrer sur Windows, puis cliquez de nouveau.</dd></div>
     <div><dt>Vous êtes sur un téléphone ou un autre ordinateur</dt><dd>L’outil s’ouvre seulement sur l’ordinateur où il est installé.</dd></div>
-    <div><dt>Vous n’avez pas encore Nameless</dt><dd><a class="link" href="/installer/">Demandez-le pour votre Mac</a>, ou <a class="link" href="{DEMO}">demandez une démonstration</a>.</dd></div>
+    <div><dt>Vous n’avez pas encore Nameless</dt><dd><a class="link" href="/installer/">Demandez-le pour votre ordinateur</a>, ou <a class="link" href="{DEMO}">demandez une démonstration</a>.</dd></div>
   </dl>
 </div></main>'''
-DEMANDE='mailto:hello@bekovo.com?subject=Installer%20Nameless&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20installer%20Nameless.%0A%0AMon%20m%C3%A9tier%20%3A%20%0AMon%20Mac%20(M1%20ou%20plus%20r%C3%A9cent%20%3F)%20%3A%20%0A'
+DEMANDE='mailto:hello@bekovo.com?subject=Installer%20Nameless&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20installer%20Nameless.%0A%0AMon%20m%C3%A9tier%20%3A%20%0AMon%20ordinateur%20(Mac%20M1%20ou%20plus%20r%C3%A9cent%2C%20ou%20Windows)%20%3A%20%0A'
 EMPREINTE=open('empreinte.txt').read().split()[0]
+EMPREINTE_WIN=open('empreinte-windows.txt').read().split()[0]
+etapes=lambda *l:'<ol class="pose">'+''.join(f'<li><h4>{t}</h4><p>{p}</p></li>' for t,p in l)+'</ol>'
+CLE=('Ajoutez votre clé Claude','Elle se crée sur platform.claude.com, avec votre propre compte, qui vous facture les analyses. Sans clé, vous pouvez déjà masquer un document et l’exporter.')
 installer=f'''<main id="contenu" class="connexion"><div class="wrap">
-  <h1 class="grand">Installer Nameless sur votre Mac</h1>
-  <p class="lead">Nameless est fourni sur demande : écrivez-nous, nous vous envoyons le fichier d’installation. Le masquage se fait ensuite sur votre Mac, même sans internet.</p>
+  <h1 class="grand">Installer Nameless sur votre ordinateur</h1>
+  <p class="lead">Nameless est fourni sur demande, pour Mac et pour Windows : écrivez-nous, nous vous envoyons le fichier d’installation. Le masquage se fait ensuite sur votre ordinateur, même sans internet.</p>
   <div class="actions"><a class="btn btn--accent btn--xl" href="{DEMANDE}">Demander Nameless par mail</a></div>
-  <p class="requis">Il vous faut un Mac Apple Silicon (M1 ou plus récent), macOS 13.5 ou plus. Pour vérifier votre Mac : menu Pomme, « À propos de ce Mac ».</p>
   <h2 class="moyen">Une fois le fichier reçu</h2>
-  <ol class="pose">
-    <li><h3>Ouvrez Nameless.pkg</h3><p>macOS affiche un avertissement : cette version n’est pas encore signée auprès d’Apple, il ne peut donc pas en vérifier l’origine. Fermez le message sans jeter le fichier.</p></li>
-    <li><h3>Autorisez l’ouverture</h3><p>Dans Réglages Système, Confidentialité et sécurité, descendez jusqu’à Nameless.pkg et cliquez sur « Ouvrir quand même ». Ne le faites que pour un fichier que nous vous avons envoyé.</p></li>
-    <li><h3>Suivez l’installation</h3><p>Nameless se range dans le dossier Applications. Lancez-le de là : il s’ouvre dans votre navigateur.</p></li>
-    <li><h3>Confirmez votre identité</h3><p>Avec Touch ID ou le mot de passe de votre Mac. Aucun compte à créer chez nous.</p></li>
-    <li><h3>Ajoutez votre clé Claude</h3><p>Elle se crée sur platform.claude.com, avec votre propre compte, qui vous facture les analyses. Sans clé, vous pouvez déjà masquer un document et l’exporter.</p></li>
-  </ol>
+  <div class="systemes">
+  <section aria-labelledby="mac"><h3 id="mac">Sur Mac</h3><p class="requis">Puce Apple (M1 ou plus récent), macOS 13.5 ou plus. Pour vérifier : menu Pomme, « À propos de ce Mac ».</p>
+  {etapes(('Ouvrez Nameless.pkg','macOS affiche un avertissement : cette version n’est pas encore signée auprès d’Apple. Fermez le message sans jeter le fichier.'),('Autorisez l’ouverture','Dans Réglages Système, Confidentialité et sécurité, descendez jusqu’à Nameless.pkg et cliquez sur « Ouvrir quand même ».'),('Suivez l’installation','Lancez ensuite Nameless depuis le dossier Applications : il s’ouvre dans votre navigateur.'),('Confirmez votre identité','Avec Touch ID ou le mot de passe de votre Mac.'),CLE)}</section>
+  <section aria-labelledby="windows"><h3 id="windows">Sur Windows</h3><p class="requis">Windows 10 (version 1809 ou plus) ou Windows 11, en 64 bits. Pas besoin d’être administrateur.</p>
+  {etapes(('Ouvrez Nameless-Windows.exe','Windows affiche « Windows a protégé votre ordinateur » : cette version n’est pas encore signée auprès de Microsoft.'),('Autorisez l’ouverture','Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».'),('Suivez l’installation','Lancez ensuite Nameless depuis le Bureau ou le menu Démarrer : il s’ouvre dans votre navigateur.'),('Confirmez votre identité','Avec Windows Hello ou votre mot de passe Windows.'),CLE)}</section>
+  </div>
+  <p class="requis">N’autorisez l’ouverture que pour un fichier que nous vous avons envoyé.</p>
   <dl class="aide">
-    <div><dt>Votre Mac a une puce Intel, ou vous êtes sur Windows</dt><dd>Nameless n’y fonctionne pas encore. <a class="link" href="{DEMO}">Écrivez-nous</a> pour être prévenu.</dd></div>
-    <div><dt>« Ouvrir quand même » n’apparaît pas</dt><dd>Votre Mac est sans doute géré par votre entreprise. Demandez à votre service informatique.</dd></div>
-    <div><dt>Vérifier le fichier</dt><dd>Son empreinte SHA-256 doit être <code class="empreinte">{EMPREINTE}</code></dd></div>
-    <div><dt>Mettre à jour ou retirer Nameless</dt><dd>Pour mettre à jour, réinstallez par-dessus : vos conversations restent. Pour le retirer, mettez l’application à la corbeille. Vos conversations chiffrées sont dans Bibliothèque, Application Support, Nameless.</dd></div>
+    <div><dt>Votre Mac a une puce Intel</dt><dd>Nameless n’y fonctionne pas encore. <a class="link" href="{DEMO}">Écrivez-nous</a> pour être prévenu.</dd></div>
+    <div><dt>Le bouton pour autoriser l’ouverture n’apparaît pas</dt><dd>Votre ordinateur est sans doute géré par votre entreprise : demandez à votre service informatique. Sur Windows 11, le « Contrôle intelligent des applications » peut aussi bloquer les programmes non signés.</dd></div>
+    <div><dt>Vérifier le fichier</dt><dd>Empreinte SHA-256 pour Mac : <code class="empreinte">{EMPREINTE}</code><br>Pour Windows : <code class="empreinte">{EMPREINTE_WIN}</code></dd></div>
+    <div><dt>Mettre à jour ou retirer Nameless</dt><dd>Pour mettre à jour, réinstallez par-dessus : vos conversations restent. Retirer l’application les garde aussi, chiffrées, dans Bibliothèque, Application Support, Nameless sur Mac, et dans AppData, Local, Nameless sur Windows.</dd></div>
   </dl>
 </div></main>'''
 import os
@@ -208,4 +210,4 @@ open('index.html','w').write(page('Nameless by Kovo : l’IA sur vos documents c
 os.makedirs('connexion',exist_ok=True)
 open('connexion/index.html','w').write(page('Se connecter à Nameless','Ouvrez Nameless sur l’ordinateur où il est installé.','/connexion/',connexion))
 os.makedirs('installer',exist_ok=True)
-open('installer/index.html','w').write(page('Installer Nameless sur votre Mac','Demandez Nameless pour votre Mac et suivez les cinq étapes d’installation.','/installer/',installer))
+open('installer/index.html','w').write(page('Installer Nameless sur Mac ou Windows','Demandez Nameless pour votre Mac ou votre PC Windows et suivez les cinq étapes d’installation.','/installer/',installer))

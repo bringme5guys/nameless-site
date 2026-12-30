@@ -202,5 +202,7 @@ html{scroll-padding-top:80px}
 .pose{list-style:none;counter-reset:p;margin:20px 0 0;padding:0;max-width:760px}
 .pose li{counter-increment:p;display:grid;grid-template-columns:40px 1fr;padding:18px 0;border-top:1px solid var(--border-strong)}
 .pose li::before{content:counter(p);grid-row:span 2;font-size:22px;line-height:1.2;font-weight:600;color:var(--text)}
-.pose h3{margin:0;font-size:16px;line-height:1.6}.pose p{margin:4px 0 0;color:var(--text-2);font-size:15px}
+.pose h4{margin:0;font-size:16px;line-height:1.6}.pose p{margin:4px 0 0;color:var(--text-2);font-size:15px}
 .empreinte{overflow-wrap:anywhere;font-size:13px;color:var(--text)}
+.systemes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 64px;margin-top:28px}
+.systemes h3{margin:0;font-size:20px}.systemes .requis{min-height:3.2em}
