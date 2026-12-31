@@ -62,7 +62,7 @@
   function dessiner() {
     rails.forEach(function (r, i) { if (i === etape) r.setAttribute('aria-current', 'step'); else r.removeAttribute('aria-current'); });
     poste.replaceChildren();
-    if (etape === 0) poste.append(el('h3', '', DOCS[doc].titre), el('p', '', 'Dans l’outil, vous déposez un PDF, un Word ou un texte. Il est lu sur votre ordinateur.'), actions(bouton('Masquer les noms', masquer)));
+    if (etape === 0) poste.append(el('h3', '', DOCS[doc].titre), el('p', '', 'Dans l’outil, vous déposez un PDF, un Word, un texte ou un scan. Il est lu sur votre ordinateur.'), actions(bouton('Masquer les noms', masquer)));
     if (etape === 1) poste.append(el('h3', '', '« ' + DOCS[doc].mot + ' » : masquer ce mot ?'), el('p', '', 'L’outil ne connaît pas ce mot et ne devine pas. Tant qu’il reste un mot à trancher, rien ne part.'), actions(bouton('Masquer', function () { decider(true); }), bouton('Laisser visible', function () { decider(false); }, true)));
     if (etape === 2) {
       var n = visibles(), b = bouton('Envoyer', function () { aller(3, true); });

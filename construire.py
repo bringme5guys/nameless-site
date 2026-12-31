@@ -160,7 +160,7 @@ accueil=f'''<main id="contenu">
     <li>Un nom qui est aussi un mot courant, comme « rose », peut échapper au repérage.</li>
     <li>Au sens du RGPD, le masquage est une pseudonymisation : les données restent des données personnelles.</li>
     <li>Avec le modèle utilisé par défaut, Anthropic, l’éditeur de Claude, peut conserver le texte masqué 30 jours.</li>
-    <li>L’outil fonctionne sur Mac Apple Silicon (M1 ou plus récent) et sur PC Windows 10 ou 11. Il ne lit ni les documents scannés, ni les annotations d’un PDF. L’export en Word reprend le texte, pas la mise en page.</li>
+    <li>L’outil fonctionne sur Mac Apple Silicon (M1 ou plus récent) et sur PC Windows 10 ou 11. Il lit les documents scannés sur l’ordinateur, mais une lecture automatique fait des erreurs : vous comparez le texte à l’image avant tout envoi. L’écriture manuscrite est mal lue, les annotations d’un PDF ne le sont pas. L’export en Word reprend le texte, pas la mise en page.</li>
   </ul>
 </div></section>
 <section id="contact" class="fin"><div class="wrap">
@@ -206,7 +206,7 @@ installer=f'''<main id="contenu" class="connexion"><div class="wrap">
   </dl>
 </div></main>'''
 import os
-open('index.html','w').write(page('Nameless by Kovo : l’IA sur vos documents confidentiels, sans les noms','Nameless masque les noms de vos documents sur votre ordinateur. Claude analyse la version masquée, puis les vrais noms reviennent dans la réponse. Pour les avocats, les entreprises et la santé.','/',accueil,'<script src="/assets/essai.js?v=4" defer></script>'))
+open('index.html','w').write(page('Nameless by Kovo : l’IA sur vos documents confidentiels, sans les noms','Nameless masque les noms de vos documents sur votre ordinateur. Claude analyse la version masquée, puis les vrais noms reviennent dans la réponse. Pour les avocats, les entreprises et la santé.','/',accueil,'<script src="/assets/essai.js?v=5" defer></script>'))
 os.makedirs('connexion',exist_ok=True)
 open('connexion/index.html','w').write(page('Se connecter à Nameless','Ouvrez Nameless sur l’ordinateur où il est installé.','/connexion/',connexion))
 os.makedirs('installer',exist_ok=True)
